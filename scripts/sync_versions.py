@@ -14,6 +14,7 @@ PORTALS = [
     ("chthonos", "CHTHONOS", "https://mjsechrest2.github.io/chthonos-archaeological-forensics/", True),
     ("pelagos", "Pelagos", "https://mjsechrest2.github.io/pelagos-shipwreck-forensics/", True),
     ("benthos", "Benthos", "https://mjsechrest2.github.io/benthos-seafloor-forensics/", True),
+    ("selene", "SELENE", "https://mjsechrest2.github.io/selene-lunar-forensics/", False),
 ]
 
 
@@ -51,19 +52,20 @@ def render_og_preview(versions, out_path="og-preview.jpg"):
 
     pad_x, header_y, header_line_y = 34, 22, 58
     draw.text((pad_x, header_y), "PELAGOS RESEARCH", fill=ink, font=f_brand)
-    meta_txt = "6 PORTALS"
+    meta_txt = "7 PORTALS"
     bbox = draw.textbbox((0, 0), meta_txt, font=f_meta)
     draw.text((w - pad_x - (bbox[2] - bbox[0]), header_y + 4), meta_txt, fill=ink_muted, font=f_meta)
     draw.line([(pad_x, header_line_y), (w - pad_x, header_line_y)], fill=line, width=1)
 
-    grid_top, grid_bot, gap, cols, rows, cap_h = 74, h - 26, 14, 3, 2, 40
+    grid_top, grid_bot, gap, cols, rows, cap_h = 74, h - 26, 14, 4, 2, 40
     card_w = (w - 2 * pad_x - (cols - 1) * gap) // cols
     card_h = (grid_bot - grid_top - (rows - 1) * gap) // rows
 
     for idx, (slug, title, _url, is_contain) in enumerate(PORTALS):
         r, c = divmod(idx, cols)
+        span = 2 if idx == len(PORTALS) - 1 else 1
         x0, y0 = pad_x + c * (card_w + gap), grid_top + r * (card_h + gap)
-        x1, y1 = x0 + card_w, y0 + card_h
+        x1, y1 = x0 + card_w * span + gap * (span - 1), y0 + card_h
         draw.rectangle([x0, y0, x1, y1], fill=surface, outline=line, width=1)
         fx0, fy0, fx1, fy1 = x0 + 1, y0 + 1, x1 - 1, y1 - cap_h
         fw, fh = fx1 - fx0, fy1 - fy0

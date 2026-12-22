@@ -4,25 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pelagos Research</title>
-  <meta name="description" content="Pelagos Research — index of six public research portals.">
+  <meta name="description" content="Pelagos Research — index of seven public research portals.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:site_name" content="Pelagos Research">
   <meta property="og:title" content="Pelagos Research">
-  <meta property="og:description" content="Six public research portals.">
+  <meta property="og:description" content="Seven public research portals.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mjsechrest2.github.io/">
   <meta property="og:image" content="https://mjsechrest2.github.io/og-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pelagos Research — six public research portals">
+  <meta property="og:image:alt" content="Pelagos Research — seven public research portals">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@PelagosResearch">
   <meta name="twitter:creator" content="@PelagosResearch">
   <meta name="twitter:title" content="Pelagos Research">
-  <meta name="twitter:description" content="Six public research portals.">
+  <meta name="twitter:description" content="Seven public research portals.">
   <meta name="twitter:image" content="https://mjsechrest2.github.io/og-preview.jpg">
-  <meta name="twitter:image:alt" content="Pelagos Research — six public research portals">
+  <meta name="twitter:image:alt" content="Pelagos Research — seven public research portals">
   <style>
     :root {
       color-scheme: dark;
@@ -85,7 +85,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
       gap: 14px;
       min-height: 0;
@@ -101,6 +101,10 @@
       overflow: hidden;
       min-height: 0;
       transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .portal:last-child {
+      grid-column: span 2;
     }
 
     .portal:hover,
@@ -219,6 +223,9 @@
         grid-template-columns: 1fr;
         grid-template-rows: none;
       }
+      .portal:last-child {
+        grid-column: span 1;
+      }
       .frame {
         aspect-ratio: 16 / 9;
         flex: none;
@@ -230,7 +237,7 @@
   <div class="page">
     <header>
       <div class="brand">Pelagos Research</div>
-      <div class="meta">6 portals</div>
+      <div class="meta">7 portals</div>
     </header>
 
     <main class="grid" aria-label="Research portals">
@@ -274,7 +281,7 @@
           <div class="row-top">
             <div class="title-group">
               <span class="title">Terra Incognita</span>
-              <span class="ver">v12.44</span>
+              <span class="ver">v12.52</span>
             </div>
             <span class="arrow" aria-hidden="true">↗</span>
           </div>
@@ -327,6 +334,22 @@
             <span class="arrow" aria-hidden="true">↗</span>
           </div>
           <div class="desc">Seafloor bathymetry &amp; anomaly catalog</div>
+        </div>
+      </a>
+
+      <a class="portal" href="https://mjsechrest2.github.io/selene-lunar-forensics/" target="_blank" rel="noopener noreferrer">
+        <div class="frame">
+          <img src="assets/selene.jpg" alt="SELENE LROC NAC Hadley Rille plate">
+        </div>
+        <div class="caption">
+          <div class="row-top">
+            <div class="title-group">
+              <span class="title">SELENE</span>
+              <span class="ver">v1.6.0</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="desc">Lunar cave &amp; skylight forensics</div>
         </div>
       </a>
     </main>

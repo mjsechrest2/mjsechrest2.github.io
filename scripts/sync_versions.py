@@ -3,6 +3,7 @@
 import os
 import re
 import sys
+import time
 import urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -118,6 +119,12 @@ def main():
         print("All versions already up to date.")
         return
 
+    stamp = f"{len(PORTALS)}p-{int(time.time())}"
+    html = re.sub(
+        r'content="https://mjsechrest2\.github\.io/og-preview\.jpg(?:\?v=[^"]*)?"',
+        f'content="https://mjsechrest2.github.io/og-preview.jpg?v={stamp}"',
+        html,
+    )
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
     render_og_preview(versions, "og-preview.jpg")
